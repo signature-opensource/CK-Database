@@ -31,7 +31,6 @@ namespace CK.Setup;
 /// </para>
 /// </summary>
 [AppContextAspect( "SqlServer", TypeActivation.ByDefault )]
-[Configuration<SqlServerConfiguration>]
 public sealed class SqlServerAspect : IAppContextAspectApply
 {
     readonly SqlServerConfiguration _configuration;
