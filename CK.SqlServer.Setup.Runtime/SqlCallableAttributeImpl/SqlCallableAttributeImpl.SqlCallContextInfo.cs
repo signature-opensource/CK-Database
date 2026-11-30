@@ -97,7 +97,7 @@ public partial class SqlCallableAttributeImpl
             }
         }
 
-        public bool AddParameterSourceOrSqlCallContext( ParameterInfo param, IActivityMonitor monitor, IPocoDirectory poco )
+        public bool AddParameterSourceOrSqlCallContext( ParameterInfo param, IActivityMonitor monitor, PocoStubs poco )
         {
             Type paramType = param.ParameterType;
             if( paramType.IsValueType || typeof( string ).IsAssignableFrom( paramType ) ) return false;
@@ -111,7 +111,7 @@ public partial class SqlCallableAttributeImpl
                 IEnumerable<PropertyInfo>? rawProperties = null;
                 if( isParameterSourcePoco )
                 {
-                    pocoMappedType = poco.Find( param.ParameterType )?.Family.PocoClass;
+                    pocoMappedType = poco.TryFind( param.ParameterType, out _, out var pocoClass ) ? pocoClass : null;
                     if( pocoMappedType == null ) throw new Exception( $"Unmapped Poco for {param.ParameterType.FullName}." );
                     rawProperties = pocoMappedType.GetProperties();
                 }

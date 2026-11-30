@@ -20,7 +20,7 @@ public partial class SqlCallableAttributeImpl
     /// </summary>
     internal class SqlParameterHandlerList
     {
-        readonly IPocoDirectory _poco;
+        readonly PocoStubs _poco;
         readonly List<SqlParamHandler> _params;
         readonly ISqlServerParameter _funcReturnParameter;
         SqlParamHandler _simpleReturnType;
@@ -329,7 +329,7 @@ public partial class SqlCallableAttributeImpl
             public override string ToString() => SqlExprParam.ToString();
         }
 
-        public SqlParameterHandlerList( ISqlServerCallableObject sqlObject, IPocoDirectory poco )
+        public SqlParameterHandlerList( ISqlServerCallableObject sqlObject, PocoStubs poco )
         {
             _poco = poco;
             _params = new List<SqlParamHandler>();
@@ -408,8 +408,12 @@ public partial class SqlCallableAttributeImpl
                 {
                     if( typeof( IPoco ).IsAssignableFrom( returnType ) )
                     {
-                        IPocoInterfaceInfo info = _poco.Find( returnType );
-                        _complexReturnType = new ComplexTypeMapperModel( info.Family.PocoClass );
+                        if( !_poco.TryFind( returnType, out _, out var pocoClass ) )
+                        {
+                            monitor.Error( $"Unmapped Poco for {returnType.FullName}." );
+                            return false;
+                        }
+                        _complexReturnType = new ComplexTypeMapperModel( pocoClass );
                     }
                     else
                     {
