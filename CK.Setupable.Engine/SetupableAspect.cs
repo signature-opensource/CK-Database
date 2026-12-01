@@ -70,27 +70,9 @@ public sealed class SetupableAspect : IStObjEngineAspect, ISetupableAspect
         _versionedItemWriter = context.ServiceContainer.GetRequiredService<IVersionedItemWriter>();
         _setupSessionMemoryProvider = context.ServiceContainer.GetRequiredService<ISetupSessionMemoryProvider>();
         _configBaseSHA1 = context.EngineConfiguration.Configuration.BaseSHA1;
-        if( context.CanSkipRun )
-        {
-            Throw.CheckArgument( "Since CanSkipRun is true, a Configuration.BaseSHA1 must be set.", _configBaseSHA1 != SHA1Value.Zero && _configBaseSHA1 != SHA1Value.Empty );
-            var s = _versionedItemReader.GetSignature( monitor );
-            if( _configBaseSHA1 == _versionedItemReader.GetSignature( monitor ) )
-            {
-                monitor.Info( $"Setup can be skipped: Setupable RunSignature from Versioned Item Reader match the configuration's base SHA1 '{_configBaseSHA1}'." );
-            }
-            else
-            {
-                monitor.Info( $"Setupable RunSignature from Versioned Item Reader is '{s}' differ from configuration's base SHA1 '{_configBaseSHA1}'. Setup required." );
-                context.CanSkipRun = false;
-            }
-        }
         return true;
     }
 
-    bool IStObjEngineAspect.OnSkippedRun( IActivityMonitor monitor )
-    {
-        return true;
-    }
     /// <summary>
     /// This event fires before the <see cref="SetupEvent"/> (with <see cref="SetupEventArgs.Step"/> set to None), and enables
     /// registration of setup items.
