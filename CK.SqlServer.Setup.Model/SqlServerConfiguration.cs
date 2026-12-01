@@ -5,19 +5,17 @@ namespace CK.Setup;
 
 /// <summary>
 /// The "SqlServer" configurable real object: the SQL Server databases that the Apps of an AppContext share. It is
-/// configured by the <c>"RealObjects"</c> at the root of the "ckonf.json" of the AppContext:
+/// configured by the root key <c>"SqlServer"</c> of the "ckonf.json" of the AppContext:
 /// <code>
-/// "RealObjects": {
-///   "SqlServer": {
-///     "DefaultDatabaseConnectionString": "Server=.;Database=MyDB;Integrated Security=True;TrustServerCertificate=true",
-///     "Databases": { "histoDB": { "ConnectionString": "...", "AutoCreate": true } },  // Optional: the other databases.
-///     "GlobalResolution": false,                                                     // Optional.
-///     "IgnoreMissingDependencyIsError": false                                        // Optional.
-///   }
+/// "SqlServer": {
+///   "DefaultDatabaseConnectionString": "Server=.;Database=MyDB;Integrated Security=True;TrustServerCertificate=true",
+///   "Databases": { "histoDB": { "ConnectionString": "...", "AutoCreate": true } },  // Optional: the other databases.
+///   "GlobalResolution": false,                                                     // Optional.
+///   "IgnoreMissingDependencyIsError": false                                        // Optional.
 /// }
 /// </code>
-/// Each App whose type set holds it receives this section in the "appsettings.json" of its host, at the same path
-/// (<c>"RealObjects:SqlServer"</c>): its start values are set from the host's configuration, and the default database
+/// Each App whose type set holds it receives this section in the "appsettings.json" of its host, at the same root key
+/// (<c>"SqlServer"</c>): its start values are set from the host's configuration, and the default database
 /// (<see cref="CK.Core.SqlDefaultDatabase"/>) takes its connection string from it.
 /// <para>
 /// At build time, its engine (<see cref="SqlServerEngineAttribute"/>) reads its whole model and configures the setup of the
@@ -25,19 +23,18 @@ namespace CK.Setup;
 /// deployment can't set up a database.
 /// </para>
 /// <para>
-/// The connection strings are secrets: their configuration should be a handle (<c>{ "$SECRET": "&lt;Name&gt;" }</c>, see
-/// <see cref="ConfigurationSecret"/>). The setup resolves it from the development secrets (or from the burnt value when a
+/// The connection strings are secrets (a <see cref="ConfigurationSecretValue"/>: the type says it): their configuration
+/// should be a handle (<c>{ "$SECRET": "&lt;Name&gt;" }</c>, see <see cref="ConfigurationSecret"/>). The setup resolves it from the development secrets (or from the burnt value when a
 /// <c>"$LOCK"</c> restricts it to Compile), the host when it starts.
 /// </para>
 /// </summary>
 [ConfigurableRealObject( "SqlServer" )]
 [SqlServerEngine]
-public class SqlServerConfiguration : IRealObject, IConfigurationModel
+public class SqlServerConfiguration : IConfigurableRealObject
 {
     /// <summary>
     /// Gets the connection string of the default database ("db").
     /// </summary>
-    [ConfigurationSecret]
     public ConfigurationSecretValue? DefaultDatabaseConnectionString { get; init; }
 
     /// <summary>
@@ -81,7 +78,6 @@ public sealed class SqlServerDatabaseConfiguration : IConfigurationModel
     /// <summary>
     /// Gets the connection string of the database.
     /// </summary>
-    [ConfigurationSecret]
     public required ConfigurationSecretValue ConnectionString { get; init; }
 
     /// <summary>

@@ -18,7 +18,7 @@ public class SqlDefaultDatabase : SqlDatabase
     }
 
     // The run time default connection string: the one of the "SqlServer" real object (its start values are read from
-    // "RealObjects:SqlServer" of the host's configuration before any ConfigureServices). Without one, the connection
+    // "SqlServer" of the host's configuration before any ConfigureServices). Without one, the connection
     // string of the setup stays.
     void ConfigureServices( StObjContextRoot.ServiceRegister r, SqlServerConfiguration configuration )
     {

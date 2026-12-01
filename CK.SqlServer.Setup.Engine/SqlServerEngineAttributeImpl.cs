@@ -35,7 +35,7 @@ public sealed class SqlServerEngineAttributeImpl : EngineAttributeImpl<ICachedTy
             monitor.Error( "The database can't be set up by the build of a deployment: the \"SqlServer\" real object sets up the database at build time (the SQL layer can't generate the scripts yet). Leave this AppContext out of the deployment (\"Deployment\": { \"AppContexts\": [...] })." );
             return;
         }
-        if( !gen.TryReadBuildConfiguration<SqlServerConfiguration>( monitor, DecoratedItem, out var configuration ) ) return;
+        if( !gen.TryReadBuildConfiguration<SqlServerConfiguration>( monitor, out var configuration ) ) return;
         configuration ??= new SqlServerConfiguration();
         var engine = legacy.Configuration;
         engine.EnsureAspect<SetupableAspectConfiguration>();
@@ -53,7 +53,7 @@ public sealed class SqlServerEngineAttributeImpl : EngineAttributeImpl<ICachedTy
         sql.IgnoreMissingDependencyIsError |= configuration.IgnoreMissingDependencyIsError;
         if( sql.DefaultDatabaseConnectionString == null )
         {
-            monitor.Error( "The \"SqlServer\" real object has no \"DefaultDatabaseConnectionString\" (in the \"RealObjects\" of the AppContext): the database can't be set up." );
+            monitor.Error( "The \"SqlServer\" real object has no \"DefaultDatabaseConnectionString\" (its \"SqlServer\" section at the root of the AppContext): the database can't be set up." );
         }
     }
 }
