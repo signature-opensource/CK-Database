@@ -1,4 +1,4 @@
-using Microsoft.Extensions.Configuration;
+using CK.Setup;
 
 namespace CK.Core;
 
@@ -17,14 +17,14 @@ public class SqlDefaultDatabase : SqlDatabase
         EnsureSchema( DefaultSchemaName );
     }
 
-    // The run time default connection string: "SqlServer:DefaultDatabaseConnectionString" of the host, projected by the
-    // "SqlServer" aspect of the builder (SqlServerAspect).
-    void ConfigureServices( StObjContextRoot.ServiceRegister r, SqlDefaultDatabase defaultDatabase, IConfiguration? configuration = null )
+    // The run time default connection string: the one of the "SqlServer" real object (its start values are read from
+    // "RealObjects:SqlServer" of the host's configuration before any ConfigureServices). Without one, the connection
+    // string of the setup stays.
+    void ConfigureServices( StObjContextRoot.ServiceRegister r, SqlServerConfiguration configuration )
     {
-        var cs = configuration?["SqlServer:DefaultDatabaseConnectionString"];
-        if( cs != null )
+        if( configuration.DefaultDatabaseConnectionString?.Value is string cs )
         {
-            defaultDatabase.ConnectionString = cs;
+            ConnectionString = cs;
         }
     }
 }

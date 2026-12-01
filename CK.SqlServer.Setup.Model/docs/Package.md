@@ -1,3 +1,3 @@
 The model of the SQL Server databases of a CKomposable application: the base real objects (`SqlDatabase`, `SqlPackage`, `SqlTable`) and the attributes (`SqlTableAttribute`, `SqlProcedureAttribute`...) that declare their setup and their SQL objects.
 
-`SqlServerAspect` is the "SqlServer" AppContext aspect that configures the databases, and `SqlDefaultDatabase` is the default database ("db") at run time.
+`SqlServerConfiguration` is the "SqlServer" configurable real object that configures the databases (`"RealObjects": { "SqlServer": { ... } }` in the configuration of the AppContext, `"RealObjects:SqlServer"` in the configuration of its hosts), and `SqlDefaultDatabase` is the default database ("db") at run time: it takes its connection string from it.
