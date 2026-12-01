@@ -8,7 +8,6 @@ namespace CK.Setup;
 /// secrets: their configuration should be a handle (<c>{ "$SECRET": "&lt;Name&gt;" }</c>), resolved from the development
 /// secrets for the setup.
 /// </summary>
-[ConfigurationModel]
 public sealed class SqlServerConfiguration : IConfigurationModel
 {
     /// <summary>
@@ -52,7 +51,6 @@ public sealed class SqlServerConfiguration : IConfigurationModel
 /// <summary>
 /// The configuration of a database of the "SqlServer" AppContext aspect other than the default one.
 /// </summary>
-[ConfigurationModel]
 public sealed class SqlServerDatabaseConfiguration : IConfigurationModel
 {
     /// <summary>
