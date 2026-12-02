@@ -4,9 +4,9 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\CK.Setupable.Model\CK.Setupable.Model.csproj" />
-    <PackageReference Include="CK.SqlServer" Version="15.0.0-0.uc.4.ci.53" />
+    <PackageReference Include="CK.SqlServer" Version="15.0.0-0.uc.4.ci.54" />
     <!-- The "SqlServer" real object is a configuration model: the generated code reads its start values at run time. -->
-    <PackageReference Include="CK.ConfigurationModel" Version="0.0.0-0.uc.2.ci.60" />
+    <PackageReference Include="CK.ConfigurationModel" Version="0.0.0-0.uc.2.ci.62" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Properties\" />
