@@ -8,6 +8,6 @@
   <ItemGroup>
     <PackageReference Include="CK.SqlServer.Transform" Version="32.0.0-0.uc.1" />
     <!-- The engine run: the ReaDI handler of the "SqlServer" real object (GenContext, LegacyEngineConfiguration). -->
-    <PackageReference Include="CK.Engine" Version="37.0.0-0.uc.4.ci.121" />
+    <PackageReference Include="CK.Engine" Version="37.0.0-0.uc.4.ci.123" />
   </ItemGroup>
 </Project>
