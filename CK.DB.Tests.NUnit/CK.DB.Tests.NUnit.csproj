@@ -7,7 +7,7 @@
     <PackageReference Include="CK.Testing.NUnit" Version="18.0.0-0.uc-linux.0.ci.10" />
     <PackageReference Include="CK.Testing.SqlTransform" Version="32.0.0-0.uc-linux.0.ci.9" />
     <ProjectReference Include="..\CK.Testing.Engine.SqlServer\CK.Testing.Engine.SqlServer.csproj" />
-    <PackageReference Include="CK.Cris.Executor.Engine" Version="3.0.0-0.uc-linux.0.ci.5" />
+    <PackageReference Include="CK.Cris.Executor.Engine" Version="3.0.0-0.uc-linux.0.ci.6" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="MSBuild/CK.DB.Tests.NUnit.props">
