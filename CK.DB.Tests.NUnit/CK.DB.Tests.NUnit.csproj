@@ -4,10 +4,10 @@
     <IsTestProject>false</IsTestProject>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="CK.Testing.NUnit" Version="18.0.0-0.uc-linux.0.ci.10" />
-    <PackageReference Include="CK.Testing.SqlTransform" Version="32.0.0-0.uc-linux.0.ci.9" />
+    <PackageReference Include="CK.Testing.NUnit" Version="18.0.0-0.uc-linux" />
+    <PackageReference Include="CK.Testing.SqlTransform" Version="32.0.0-0.uc-linux" />
     <ProjectReference Include="..\CK.Testing.Engine.SqlServer\CK.Testing.Engine.SqlServer.csproj" />
-    <PackageReference Include="CK.Cris.Executor.Engine" Version="3.0.0-0.uc-linux.0.ci.12" />
+    <PackageReference Include="CK.Cris.Executor.Engine" Version="3.0.0-0.uc-linux" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="MSBuild/CK.DB.Tests.NUnit.props">
