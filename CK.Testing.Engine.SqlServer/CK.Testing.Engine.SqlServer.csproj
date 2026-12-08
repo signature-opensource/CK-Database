@@ -4,8 +4,8 @@
     <ImplicitUsings>enable</ImplicitUsings>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="CK.Testing.SqlServer" Version="18.0.0-0.uc.2" />
-    <PackageReference Include="CK.Testing.Engine" Version="37.0.0-0.uc.7.ci.159" />
+    <PackageReference Include="CK.Testing.SqlServer" Version="18.0.0-0.uc.3" />
+    <PackageReference Include="CK.Testing.Engine" Version="37.0.0-0.uc.8" />
   </ItemGroup>
   <ItemGroup>
     <ProjectReference Include="..\CK.Setupable.Engine\CK.Setupable.Engine.csproj" />
