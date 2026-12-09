@@ -9,7 +9,7 @@
     <ProjectReference Include="..\SqlZonePackage\SqlZonePackage.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="CK.SqlServer.Parser" Version="32.0.0-0.uc.3" />
+    <PackageReference Include="CK.SqlServer.Parser" Version="32.0.0--ci.13" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Properties\" />
