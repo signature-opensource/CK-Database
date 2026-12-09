@@ -4,8 +4,8 @@
   </PropertyGroup>
   <ItemGroup>
     <ProjectReference Include="..\CK.Setupable.Model\CK.Setupable.Model.csproj" />
-    <PackageReference Include="CK.StObj.Runtime" Version="37.0.0--ci.163" />
-    <PackageReference Include="CK.Setup.Dependency" Version="26.0.0--ci.11" />
+    <PackageReference Include="CK.StObj.Runtime" Version="37.0.0" />
+    <PackageReference Include="CK.Setup.Dependency" Version="26.0.0" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Properties\" />

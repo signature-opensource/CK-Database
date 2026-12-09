@@ -6,8 +6,8 @@
     <ProjectReference Include="..\CK.SqlServer.Setup.Runtime\CK.SqlServer.Setup.Runtime.csproj" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="CK.SqlServer.Transform" Version="32.0.0--ci.13" />
+    <PackageReference Include="CK.SqlServer.Transform" Version="32.0.0" />
     <!-- The engine run: the ReaDI handler of the "SqlServer" real object (GenContext, LegacyEngineConfiguration). -->
-    <PackageReference Include="CK.Engine" Version="37.0.0--ci.163" />
+    <PackageReference Include="CK.Engine" Version="37.0.0" />
   </ItemGroup>
 </Project>
