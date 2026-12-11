@@ -6,7 +6,7 @@ namespace CK.SqlServer.Setup;
 
 sealed class SqlCKCoreInstaller
 {
-    public readonly static short CurrentVersion = 19;
+    public readonly static short CurrentVersion = 20;
 
     /// <summary>
     /// Installs the kernel.
@@ -411,8 +411,8 @@ with rec as ( select
     ),
     constraintScripts as (
         select
-            DisableConstraint = N'alter table ' + STable + N' nocheck constraint ' + ConstraintName + N';',
-            EnableConstraint  = N'alter table ' + STable + IIF(@EnableWithCheck = 0, '', 'with check ') + N'check constraint ' + ConstraintName + N';'
+            DisableConstraint = cast( N'alter table ' as nvarchar(max) ) + STable + N' nocheck constraint ' + ConstraintName + N';',
+            EnableConstraint  = cast( N'alter table ' as nvarchar(max) ) + STable + IIF(@EnableWithCheck = 0, '', 'with check ') + N'check constraint ' + ConstraintName + N';'
         from allConstraints
     ),
     setterScripts as (
@@ -589,24 +589,24 @@ begin
     ),
     agg as (
         select
-            DisableC = (select STRING_AGG(N'alter table ' + STable + N' nocheck constraint ' + CName + N';', N'') from perConstraint),
-            DropConstraint = (select STRING_AGG(N'alter table ' + STable + N' drop constraint ' + CName + N';', N'') from perConstraint),
-            InsertNewColumn = (select STRING_AGG(N'alter table ' + STable + N' add ' + @NewColumnName + N' ' + @NewColumnType + N';', N'') from perTable),
-            TransfertOldColumnValueToNew = (select STRING_AGG(N'update ' + STable + N' set ' + @NewColumnName + N' = ' + SColumn + N';', N'') from perTable),
-            DeleteOldColumn = (select STRING_AGG(N'alter table ' + STable + N' drop column ' + SColumn + N';', N'') from perTable),
+            DisableC = (select STRING_AGG(cast( N'alter table ' as nvarchar(max) ) + STable + N' nocheck constraint ' + CName + N';', N'') from perConstraint),
+            DropConstraint = (select STRING_AGG(cast( N'alter table ' as nvarchar(max) ) + STable + N' drop constraint ' + CName + N';', N'') from perConstraint),
+            InsertNewColumn = (select STRING_AGG(cast( N'alter table ' as nvarchar(max) ) + STable + N' add ' + @NewColumnName + N' ' + @NewColumnType + N';', N'') from perTable),
+            TransfertOldColumnValueToNew = (select STRING_AGG(cast( N'update ' as nvarchar(max) ) + STable + N' set ' + @NewColumnName + N' = ' + SColumn + N';', N'') from perTable),
+            DeleteOldColumn = (select STRING_AGG(cast( N'alter table ' as nvarchar(max) ) + STable + N' drop column ' + SColumn + N';', N'') from perTable),
             AddNewColumnConstraint = (select STRING_AGG(IIF(@NewConstraintPattern is null, null, N'alter table ' + STable + N' add constraint ' + REPLACE(REPLACE(@NewConstraintPattern, '{SOURCETABLE}', TableName), '{SOURCECOLUMN}', @NewColumnName) + N';'), N'') from perTable),
-            AddNullableType = (select STRING_AGG(IIF(@NewColumnTypeIsNull = 0 or InPK = 1, N'alter table ' + STable + N' alter column ' + @NewColumnName + N' ' + @NewColumnType + N' not null;', null), N'') from perTable),
+            AddNullableType = (select STRING_AGG(IIF(@NewColumnTypeIsNull = 0 or InPK = 1, cast( N'alter table ' as nvarchar(max) ) + STable + N' alter column ' + @NewColumnName + N' ' + @NewColumnType + N' not null;', null), N'') from perTable),
             DropPK = (select STRING_AGG(
-                N'alter table ' + FullTableName + N' drop constraint ' + QUOTENAME(PKName) + N';'
+                cast( N'alter table ' as nvarchar(max) ) + FullTableName + N' drop constraint ' + QUOTENAME(PKName) + N';'
               + N'alter table ' + FullTableName + N' add constraint ' + QUOTENAME(PKName)
               + N' primary key (' + ISNULL(OtherColumns + N', ', N'') + @NewColumnName + N');', N'') from pkComposite),
             -- DEFAULT : on drope sur l'ancienne colonne, on recree a l'identique sur la nouvelle.
-            DropOldDef = (select STRING_AGG(N'alter table ' + STable + N' drop constraint ' + DFName + N';', N'') from oldDefaults),
-            AddNewDef  = (select STRING_AGG(N'alter table ' + STable + N' add constraint ' + DFName + N' default ' + DFDef + N' for ' + @NewColumnName + N';', N'') from oldDefaults),
+            DropOldDef = (select STRING_AGG(cast( N'alter table ' as nvarchar(max) ) + STable + N' drop constraint ' + DFName + N';', N'') from oldDefaults),
+            AddNewDef  = (select STRING_AGG(cast( N'alter table ' as nvarchar(max) ) + STable + N' add constraint ' + DFName + N' default ' + DFDef + N' for ' + @NewColumnName + N';', N'') from oldDefaults),
             -- SWAP : colonne conservee. On drope la FK ; on la recree QUE si un pattern est
             --        fourni (= intention de recreer les FK). La FK est construite depuis les
             --        metadonnees : colonne locale reelle -> cible. Pas besoin de {SOURCECOLUMN}.
-            SwapDrop = (select STRING_AGG(N'alter table ' + STable + N' drop constraint ' + CName + N';', N'') from swapFK),
+            SwapDrop = (select STRING_AGG(cast( N'alter table ' as nvarchar(max) ) + STable + N' drop constraint ' + CName + N';', N'') from swapFK),
             SwapAdd  = (select STRING_AGG(IIF(@NewConstraintPattern is null, null,
                 N'alter table ' + STable + N' add constraint ' + CName
               + N' foreign key (' + SColumn + N') references '
