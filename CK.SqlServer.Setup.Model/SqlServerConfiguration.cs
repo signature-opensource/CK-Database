@@ -5,7 +5,7 @@ namespace CK.Setup;
 
 /// <summary>
 /// The "SqlServer" configurable real object: the SQL Server databases that the Apps of an AppContext share. It is
-/// configured by the root key <c>"SqlServer"</c> of the "ckonf.json" of the AppContext:
+/// configured by the root key <c>"SqlServer"</c> of the "ckonf.jsonc" of the AppContext:
 /// <code>
 /// "SqlServer": {
 ///   "DefaultDatabaseConnectionString": "Server=.;Database=MyDB;Integrated Security=True;TrustServerCertificate=true",
