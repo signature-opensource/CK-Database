@@ -17,8 +17,10 @@ public static class SqlServerEngineTestHelperExtensions
     /// of the AppContext (see <see cref="EnsureSqlServerSection(EngineConfiguration)"/>), that the engine of the
     /// <see cref="SqlServerConfiguration"/> real object turns into the setup of the database. Its
     /// <c>"DefaultDatabaseConnectionString"</c> is the one of the test database; a new section has
-    /// <c>"IgnoreMissingDependencyIsError": true</c>. The ordering of the graphs is set on the engine configuration and its
-    /// <see cref="SetupableAspectConfiguration"/>.
+    /// <c>"IgnoreMissingDependencyIsError": true</c>. The <see cref="SqlServerConfiguration"/> is added to the types of all
+    /// the BinPaths (<see cref="EngineConfiguration.GlobalTypes"/>): its engine reads the section even when the types of the
+    /// test don't bring it (an explicit set of assemblies without a database package). The ordering of the graphs is set on
+    /// the engine configuration and its <see cref="SetupableAspectConfiguration"/>.
     /// <para>
     /// The database is created if it doesn't exist.
     /// </para>
@@ -48,6 +50,7 @@ public static class SqlServerEngineTestHelperExtensions
         var setupable = engineConfiguration.EnsureAspect<SetupableAspectConfiguration>();
         setupable.RevertOrderingNames = revertOrdering;
 
+        engineConfiguration.GlobalTypes.Add( typeof( SqlServerConfiguration ) );
         var sqlServer = engineConfiguration.EnsureSqlServerSection();
         if( sqlServer.Count == 0 ) sqlServer["IgnoreMissingDependencyIsError"] = true;
         sqlServer["DefaultDatabaseConnectionString"] = TestHelper.GetConnectionString( databaseOptions?.DatabaseName );

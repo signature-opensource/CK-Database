@@ -106,6 +106,19 @@ public class SqlServerConfigurationTests
     }
 
     [Test]
+    public async Task the_test_helper_configures_the_database_even_when_the_types_do_not_bring_it_Async()
+    {
+        // No type of the run brings the SqlServer real object (an explicit set of assemblies without a database package):
+        // the helper adds it, its engine reads the section.
+        var configuration = TestHelper.CreateDefaultEngineConfiguration( generateSourceFiles: false, CompileOption.None );
+        configuration.FirstBinPath.Assemblies.Add( "CK.Setupable.Model" );
+        configuration.EnsureSqlServerConfigurationAspect();
+        var r = await configuration.RunAsync();
+        r.Status.ShouldBe( RunStatus.Succeed );
+        configuration.Aspects.OfType<SqlSetupAspectConfiguration>().Single().DefaultDatabaseConnectionString.ShouldBe( TestHelper.GetConnectionString() );
+    }
+
+    [Test]
     public async Task without_default_connection_string_the_setup_fails_Async()
     {
         var configuration = TestHelper.CreateDefaultEngineConfiguration( generateSourceFiles: false, CompileOption.None );
