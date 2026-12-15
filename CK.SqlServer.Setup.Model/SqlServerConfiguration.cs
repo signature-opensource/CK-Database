@@ -8,8 +8,8 @@ namespace CK.Setup;
 /// configured by the root key <c>"SqlServer"</c> of the "ckonf.jsonc" of the AppContext:
 /// <code>
 /// "SqlServer": {
-///   "DefaultDatabaseConnectionString": "Server=.;Database=MyDB;Integrated Security=True;TrustServerCertificate=true",
-///   "Databases": { "histoDB": { "ConnectionString": "...", "AutoCreate": true } },  // Optional: the other databases.
+///   "DefaultDatabaseConnectionString": { "$SECRET": "(auto)" },
+///   "Databases": { "histoDB": { "ConnectionString": { "$SECRET": "(auto)" }, "AutoCreate": true } },  // Optional: the other databases.
 ///   "GlobalResolution": false,                                                     // Optional.
 ///   "IgnoreMissingDependencyIsError": false                                        // Optional.
 /// }
@@ -24,8 +24,10 @@ namespace CK.Setup;
 /// </para>
 /// <para>
 /// The connection strings are secrets (a <see cref="ConfigurationSecretValue"/>: the type says it): their configuration
-/// should be a handle (<c>{ "$SECRET": "&lt;Name&gt;" }</c>, see <see cref="ConfigurationSecret"/>). The setup resolves it from the development secrets (or from the burnt value when a
-/// <c>"$LOCK"</c> restricts it to Compile), the host when it starts.
+/// is a handle (<c>{ "$SECRET": "(auto)" }</c> or a chosen name, see <see cref="ConfigurationSecret"/>). The setup resolves it from the development secrets (or from the burnt value when a
+/// <c>"$LOCK"</c> restricts it to Compile), the host when it starts. In the development, a handle without development
+/// default gets the local server with Integrated Security (<see cref="ConfigurationDevDefaultAttribute"/>): a fresh clone
+/// runs without its "#Dev/Secrets.json".
 /// </para>
 /// </summary>
 [ConfigurableRealObject( "SqlServer" )]
@@ -33,8 +35,10 @@ namespace CK.Setup;
 public class SqlServerConfiguration : IConfigurableRealObject
 {
     /// <summary>
-    /// Gets the connection string of the default database ("db").
+    /// Gets the connection string of the default database ("db"). In the development, it defaults to the local server
+    /// with Integrated Security, on the database "{Domain}_{AppContext}" ("Sample_Auth3_Control").
     /// </summary>
+    [ConfigurationDevDefault( "Server=.;Database={Domain}_{AppContext};Integrated Security=True;TrustServerCertificate=true" )]
     public ConfigurationSecretValue? DefaultDatabaseConnectionString { get; init; }
 
     /// <summary>
@@ -76,8 +80,10 @@ public class SqlServerConfiguration : IConfigurableRealObject
 public sealed class SqlServerDatabaseConfiguration : IConfigurationModel
 {
     /// <summary>
-    /// Gets the connection string of the database.
+    /// Gets the connection string of the database. In the development, it defaults to the local server with Integrated
+    /// Security, on the database "{Domain}_{AppContext}_{Entry}" ("Sample_Auth3_Control_histoDB").
     /// </summary>
+    [ConfigurationDevDefault( "Server=.;Database={Domain}_{AppContext}_{Entry};Integrated Security=True;TrustServerCertificate=true" )]
     public required ConfigurationSecretValue ConnectionString { get; init; }
 
     /// <summary>
