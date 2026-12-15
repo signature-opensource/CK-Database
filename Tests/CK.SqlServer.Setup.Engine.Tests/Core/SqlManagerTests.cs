@@ -42,15 +42,15 @@ public class SqlManagerTests
             }
         }
 
-        var sqlAspectConfiguration = engineConfiguration.EnsureAspect<SqlSetupAspectConfiguration>();
+        var sqlServer = engineConfiguration.EnsureSqlServerSection();
 
-        sqlAspectConfiguration.DefaultDatabaseConnectionString = TestHelper.GetConnectionString( "msdb" );
+        sqlServer["DefaultDatabaseConnectionString"] = TestHelper.GetConnectionString( "msdb" );
         (await engineConfiguration.RunAsync()).Status.ShouldBe( RunStatus.Failed );
 
-        sqlAspectConfiguration.DefaultDatabaseConnectionString = TestHelper.GetConnectionString( "model" );
+        sqlServer["DefaultDatabaseConnectionString"] = TestHelper.GetConnectionString( "model" );
         (await engineConfiguration.RunAsync()).Status.ShouldBe( RunStatus.Failed );
 
-        sqlAspectConfiguration.DefaultDatabaseConnectionString = TestHelper.GetConnectionString( "tempdb" );
+        sqlServer["DefaultDatabaseConnectionString"] = TestHelper.GetConnectionString( "tempdb" );
         (await engineConfiguration.RunAsync()).Status.ShouldBe( RunStatus.Failed );
     }
 
@@ -68,7 +68,7 @@ public class SqlManagerTests
             b.Password = "Ignored-S3cret-Marker";
         }
         var password = b.Password;
-        engineConfiguration.EnsureAspect<SqlSetupAspectConfiguration>().DefaultDatabaseConnectionString = b.ConnectionString;
+        engineConfiguration.EnsureSqlServerSection()["DefaultDatabaseConnectionString"] = b.ConnectionString;
 
         using( TestHelper.Monitor.TemporarilySetMinimalFilter( LogLevelFilter.Debug, LogLevelFilter.Debug ) )
         using( TestHelper.Monitor.CollectEntries( out var entries, LogLevelFilter.Debug, 100_000 ) )
@@ -97,7 +97,7 @@ public class SqlManagerTests
             UserID = "CKTEST_NoSuchLogin",
             Password = password
         };
-        engineConfiguration.EnsureAspect<SqlSetupAspectConfiguration>().DefaultDatabaseConnectionString = b.ConnectionString;
+        engineConfiguration.EnsureSqlServerSection()["DefaultDatabaseConnectionString"] = b.ConnectionString;
 
         using( TestHelper.Monitor.CollectEntries( out var entries, LogLevelFilter.Debug, 100_000 ) )
         {

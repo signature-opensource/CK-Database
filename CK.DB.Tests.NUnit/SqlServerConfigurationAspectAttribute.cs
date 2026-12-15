@@ -12,7 +12,8 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 namespace CK.DB.Tests.NUnit;
 
 /// <summary>
-/// Ensures that the <see cref="CK.Setup.SqlSetupAspectConfiguration"/> is available for the <see cref="SharedEngine"/>.
+/// Configures the database of the <see cref="SharedEngine"/> (the "SqlServer" section of its AppContext, see
+/// <see cref="SqlServerEngineTestHelperExtensions.EnsureSqlServerConfigurationAspect"/>) and registers the Cris execution context.
 /// </summary>
 [AttributeUsage( AttributeTargets.Assembly, AllowMultiple = false )]
 public class SqlServerConfigurationAspectAndCrisExecutionContext : Attribute, ITestAction

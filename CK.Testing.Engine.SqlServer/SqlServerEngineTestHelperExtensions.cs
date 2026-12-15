@@ -1,6 +1,7 @@
 using CK.Core;
 using CK.Setup;
 using CK.Testing.SqlServer;
+using System.Text.Json.Nodes;
 using static CK.Testing.MonitorTestHelper;
 
 namespace CK.Testing;
@@ -12,8 +13,12 @@ namespace CK.Testing;
 public static class SqlServerEngineTestHelperExtensions
 {
     /// <summary>
-    /// Adds or configures the <see cref="SetupableAspectConfiguration"/> and <see cref="SqlSetupAspectConfiguration"/> in the
-    /// <see cref="EngineConfiguration.Aspects"/>.
+    /// Configures the database of the test run as a solution does: the <c>"SqlServer"</c> section of the configuration
+    /// of the AppContext (see <see cref="EnsureSqlServerSection(EngineConfiguration)"/>), that the engine of the
+    /// <see cref="SqlServerConfiguration"/> real object turns into the setup of the database. Its
+    /// <c>"DefaultDatabaseConnectionString"</c> is the one of the test database; a new section has
+    /// <c>"IgnoreMissingDependencyIsError": true</c>. The ordering of the graphs is set on the engine configuration and its
+    /// <see cref="SetupableAspectConfiguration"/>.
     /// <para>
     /// The database is created if it doesn't exist.
     /// </para>
@@ -43,15 +48,27 @@ public static class SqlServerEngineTestHelperExtensions
         var setupable = engineConfiguration.EnsureAspect<SetupableAspectConfiguration>();
         setupable.RevertOrderingNames = revertOrdering;
 
-        var sqlEngine = engineConfiguration.Aspects.OfType<SqlSetupAspectConfiguration>().FirstOrDefault();
-        if( sqlEngine == null )
-        {
-            sqlEngine = new SqlSetupAspectConfiguration();
-            sqlEngine.IgnoreMissingDependencyIsError = true;
-            sqlEngine.GlobalResolution = false;
-            engineConfiguration.AddAspect( sqlEngine );
-        }
-        sqlEngine.DefaultDatabaseConnectionString = TestHelper.GetConnectionString( databaseOptions?.DatabaseName );
+        var sqlServer = engineConfiguration.EnsureSqlServerSection();
+        if( sqlServer.Count == 0 ) sqlServer["IgnoreMissingDependencyIsError"] = true;
+        sqlServer["DefaultDatabaseConnectionString"] = TestHelper.GetConnectionString( databaseOptions?.DatabaseName );
         TestHelper.EnsureDatabase( databaseOptions, resetDatabase );
+    }
+
+    /// <summary>
+    /// Gets the <c>"SqlServer"</c> section of the configuration of the AppContext of the test run (see
+    /// <see cref="EngineTestHelperExtensions.EnsureAppContextConfiguration(EngineConfiguration)"/>): the configuration of the
+    /// <see cref="SqlServerConfiguration"/> real object (<c>"DefaultDatabaseConnectionString"</c>, <c>"Databases"</c>...),
+    /// that a test can change until the run.
+    /// </summary>
+    /// <param name="engineConfiguration">This engine configuration.</param>
+    /// <returns>The "SqlServer" section, created empty on the first call.</returns>
+    public static JsonObject EnsureSqlServerSection( this EngineConfiguration engineConfiguration )
+    {
+        var appContext = engineConfiguration.EnsureAppContextConfiguration();
+        if( appContext["SqlServer"] is not JsonObject sqlServer )
+        {
+            appContext["SqlServer"] = sqlServer = new JsonObject();
+        }
+        return sqlServer;
     }
 }

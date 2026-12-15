@@ -40,7 +40,7 @@ public sealed class SqlServerEngineAttributeImpl : EngineAttributeImpl<ICachedTy
         var engine = legacy.Configuration;
         engine.EnsureAspect<SetupableAspectConfiguration>();
         var sql = engine.EnsureAspect<SqlSetupAspectConfiguration>();
-        if( configuration.DefaultDatabaseConnectionString?.Value is string defaultConnectionString )
+        if( configuration.DefaultDatabaseConnectionString.Value is string defaultConnectionString )
         {
             sql.DefaultDatabaseConnectionString = defaultConnectionString;
         }

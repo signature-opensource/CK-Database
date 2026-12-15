@@ -35,11 +35,13 @@ namespace CK.Setup;
 public class SqlServerConfiguration : IConfigurableRealObject
 {
     /// <summary>
-    /// Gets the connection string of the default database ("db"). In the development, it defaults to the local server
-    /// with Integrated Security, on the database "{Domain}_{AppContext}" ("Sample_Auth3_Control").
+    /// Gets the connection string of the default database ("db"): required (the setup and the hosts use it), the
+    /// configurator writes its handle with the section (<c>{ "$SECRET": "(auto)" }</c>). In the development, it defaults
+    /// to the local server with Integrated Security, on the database "{Domain}_{AppContext}" ("Sample_Auth3_Control").
     /// </summary>
+    [ConfigurationRequired]
     [ConfigurationDevDefault( "Server=.;Database={Domain}_{AppContext};Integrated Security=True;TrustServerCertificate=true" )]
-    public ConfigurationSecretValue? DefaultDatabaseConnectionString { get; init; }
+    public ConfigurationSecretValue DefaultDatabaseConnectionString { get; init; }
 
     /// <summary>
     /// Gets the other databases, by logical name ("db" is the default one: it can't be one of them).

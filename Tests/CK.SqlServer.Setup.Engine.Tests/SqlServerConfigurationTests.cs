@@ -54,18 +54,30 @@ public class SqlServerConfigurationTests
               "GlobalResolution": true
             }
             """ );
-        a.DefaultDatabaseConnectionString!.Value.Value.ShouldBe( "Server=.;Database=Db" );
+        a.DefaultDatabaseConnectionString.Value.ShouldBe( "Server=.;Database=Db" );
         a.Databases.Single().Key.ShouldBe( "histoDB" );
         a.Databases.Single().Value.AutoCreate.ShouldBeTrue();
         a.GlobalResolution.ShouldBeTrue();
         a.IgnoreMissingDependencyIsError.ShouldBeFalse();
-        Read( null ).DefaultDatabaseConnectionString.ShouldBeNull();
     }
 
+    [Test]
+    public void the_default_connection_string_is_required()
+    {
+        var c = Collector();
+        ConfigurationModelReader.TryRead<SqlServerConfiguration>( null, "ckonf:SqlServer", c, out _ ).ShouldBeFalse();
+        c.UserMessages.ShouldContain( m => m.Text == "'ckonf:SqlServer:DefaultDatabaseConnectionString' is required." );
+        ConfigurationModelDescription.Get( typeof( SqlServerConfiguration ) ).GetSecrets()
+            .ShouldContain( s => s.Path == "DefaultDatabaseConnectionString" && !s.IsOptional && s.DevDefault != null );
+        // The engine creates it before its values.
+        new SqlServerConfiguration().DefaultDatabaseConnectionString.Value.ShouldBeNull();
+    }
+
+    [TestCase( """{ "GlobalResolution": true }""", "'ckonf:SqlServer:DefaultDatabaseConnectionString' is required." )]
     [TestCase( """{ "DefaultConnectionString": "x" }""", "Unknown key 'ckonf:SqlServer:DefaultConnectionString'" )]
     [TestCase( """{ "Databases": { "h": { "AutoCreate": true } } }""", "'ckonf:SqlServer:Databases:h:ConnectionString' is required." )]
     [TestCase( """{ "Databases": { "h": { "ConnectionString": "x", "Size": 1 } } }""", "Unknown key 'ckonf:SqlServer:Databases:h:Size'" )]
-    [TestCase( """{ "Databases": { "db": { "ConnectionString": "x" } } }""", "is the default one" )]
+    [TestCase( """{ "DefaultDatabaseConnectionString": "x", "Databases": { "db": { "ConnectionString": "x" } } }""", "is the default one" )]
     [TestCase( """{ "Databases": { "h": { "ConnectionString": " " } } }""", "'ckonf:SqlServer:Databases:h:ConnectionString' must not be empty." )]
     [TestCase( """{ "GlobalResolution": "yes" }""", "'ckonf:SqlServer:GlobalResolution' = 'yes'" )]
     [TestCase( """{ "DefaultDatabaseConnectionString": { "$SECRET": "Bad Name" } }""", "a value or a secret handle" )]
@@ -102,7 +114,7 @@ public class SqlServerConfigurationTests
         {
             var r = await configuration.RunAsync( TestHelper.Monitor );
             r.ShouldNotBeNull().Status.ShouldBe( RunStatus.Failed );
-            texts.ShouldContain( t => t.Contains( "The \"SqlServer\" real object has no \"DefaultDatabaseConnectionString\"" ) );
+            texts.ShouldContain( t => t.Contains( "DefaultDatabaseConnectionString' is required." ) );
         }
     }
 

@@ -142,7 +142,7 @@ public abstract class DBSetup
     }
 
     /// <summary>
-    /// Creates a <see cref="EngineConfiguration"/> with a default <see cref="SqlSetupAspectConfiguration"/> and runs it.
+    /// Runs the <see cref="SharedEngine"/> (its database is the "SqlServer" section of its AppContext) with an ordering of the graphs.
     /// </summary>
     [Explicit]
     [TestCase( "Random" )]
