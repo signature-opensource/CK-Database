@@ -1,6 +1,6 @@
 namespace SqlCallDemo.PocoSupport;
 
-public interface IThingWithAgeAndHeight : IThing
+public partial interface IThingWithAgeAndHeight : IThing
 {
     int Age { get; set; }
 

@@ -3,7 +3,7 @@ using System;
 
 namespace SqlCallDemo;
 
-public interface IThing : IPoco
+public partial interface IThing : IPoco
 {
     string Name { get; set; }
 
