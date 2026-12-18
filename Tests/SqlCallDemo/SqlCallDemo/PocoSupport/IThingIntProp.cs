@@ -1,6 +1,6 @@
 namespace SqlCallDemo.PocoSupport;
 
-public interface IThingIntProp : IThing
+public partial interface IThingIntProp : IThing
 {
     int IntProp { get; set; }
 }

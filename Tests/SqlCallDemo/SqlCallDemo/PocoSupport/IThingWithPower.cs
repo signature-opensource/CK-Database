@@ -1,6 +1,6 @@
 namespace SqlCallDemo.PocoSupport;
 
-public interface IThingWithPower : IThing
+public partial interface IThingWithPower : IThing
 {
     int Power { get; set; }
 }
