@@ -79,6 +79,7 @@ public class SqlServerConfiguration : IConfigurableRealObject
 /// The configuration of a database of the "SqlServer" real object (see <see cref="SqlServerConfiguration"/>) other than the
 /// default one.
 /// </summary>
+[ConfigurationModel]
 public sealed class SqlServerDatabaseConfiguration : IConfigurationModel
 {
     /// <summary>
