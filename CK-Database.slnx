@@ -12,6 +12,7 @@
     <File Path="README.md" />
   </Folder>
   <Folder Name="/Tests/">
+    <Project Path="Tests/CK.SqlServer.Setup.CKonf.Tests/CK.SqlServer.Setup.CKonf.Tests.csproj" />
     <Project Path="Tests/CK.Setupable.Engine.Tests/CK.Setupable.Engine.Tests.csproj" />
     <Project Path="Tests/CK.SqlServer.Setup.Engine.Tests/CK.SqlServer.Setup.Engine.Tests.csproj" />
   </Folder>
@@ -40,6 +41,7 @@
   <Project Path="CK.Setupable.Runtime/CK.Setupable.Runtime.csproj" />
   <Project Path="CK.SqlServer.Setup.Engine/CK.SqlServer.Setup.Engine.csproj" />
   <Project Path="CK.SqlServer.Setup.Model/CK.SqlServer.Setup.Model.csproj" />
+  <Project Path="CK.SqlServer.Setup.CKonf/CK.SqlServer.Setup.CKonf.csproj" />
   <Project Path="CK.SqlServer.Setup.Runtime/CK.SqlServer.Setup.Runtime.csproj" />
   <Project Path="CK.Testing.Engine.SqlServer/CK.Testing.Engine.SqlServer.csproj" />
 </Solution>
